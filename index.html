@@ -369,7 +369,9 @@ function build(list,target,vertical){
   list.forEach(function(v){
     var b=document.createElement('button');b.className='card';b.type='button';
     b.setAttribute('aria-label','Putar '+v.title);
-    b.innerHTML='<div class="thumb'+(v.src?' hasvid':'')+'" style="--h:'+v.h+'">'+
+    var id=v.yt?ytId(v.yt):'';
+    b.innerHTML='<div class="thumb'+((v.src||id)?' hasvid':'')+'" style="--h:'+v.h+'">'+
+      (id?'<img src="https://i.ytimg.com/vi/'+id+'/hqdefault.jpg" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">':'')+
       (v.src?'<video src="'+esc(v.src)+'" muted loop playsinline preload="metadata"></video>':'')+
       '<span class="play"></span></div><div class="meta"><h3>'+esc(v.title)+'</h3><span>'+esc(v.tag)+'</span></div>';
     var vid=b.querySelector('video');
