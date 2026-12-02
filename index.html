@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rojes Septiand Girsang – Video Editor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#07050d; --surface:#120d20; --line:#2a1f45; --text:#efeaff; --muted:#a59cc4;
+  --neon:#b44dff; --neon2:#7a3cff; --glow:0 0 18px rgba(180,77,255,.55);
+  --head:'Unbounded','Trebuchet MS',sans-serif; --body:'Manrope','Segoe UI',sans-serif;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.65 var(--body);overflow-x:hidden}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--head);font-weight:700;line-height:1.15;margin:0}
+:focus-visible{outline:2px solid var(--neon);outline-offset:3px}
+
+/* nav */
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+nav b{font-family:var(--head);font-size:15px}
+nav div{display:flex;gap:22px;font-size:14px;color:var(--muted)}
+nav a{text-decoration:none}nav a:hover{color:var(--neon)}
+
+/* hero */
+.hero{padding:56px 0 40px}
+.hero h1{font-size:clamp(34px,7vw,76px);max-width:14ch;text-shadow:var(--glow)}
+.hero p{max-width:52ch;color:var(--muted);font-size:18px;margin:22px 0 30px}
+.btn{display:inline-block;padding:13px 24px;border-radius:999px;font-weight:700;text-decoration:none;border:1.5px solid var(--neon);color:var(--text);margin-right:10px;transition:.2s}
+.btn.fill{background:var(--neon);color:#10051c;box-shadow:var(--glow)}
+.btn:hover{box-shadow:var(--glow)}
+
+/* timeline hero visual */
+.tl{margin-top:48px;position:relative;border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:16px;overflow:hidden}
+.track{display:flex;gap:6px;margin:6px 0;height:26px}
+.clip{border-radius:6px;background:linear-gradient(90deg,var(--neon2),var(--neon));opacity:.85}
+.clip.a{background:linear-gradient(90deg,#3a1d7a,#6a35d6);opacity:.7}
+.clip.g{background:repeating-linear-gradient(90deg,#4b2a8f 0 3px,#2a1a55 3px 6px);opacity:.8}
+.playhead{position:absolute;top:0;bottom:0;width:2px;background:#fff;box-shadow:0 0 12px var(--neon);left:0;animation:scrub 7s linear infinite}
+.playhead::before{content:"";position:absolute;top:0;left:-5px;border:6px solid transparent;border-top-color:#fff}
+@keyframes scrub{from{left:0}to{left:100%}}
+
+section{padding:64px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:28px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(24px,4vw,38px)}
+.sec-head p{margin:0;color:var(--muted);max-width:40ch}
+
+/* cards */
+.card{position:relative;border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden;cursor:pointer;transition:.25s;text-align:left;color:inherit;font:inherit;padding:0;display:block;width:100%}
+.card:hover,.card:focus-visible{border-color:var(--neon);box-shadow:var(--glow);transform:translateY(-3px)}
+.thumb{position:relative;overflow:hidden;background:hsl(var(--h,270) 60% 12%)}
+.thumb video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.thumb::before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent,hsl(var(--h,270) 90% 55%/.55),transparent 40%);animation:spin 6s linear infinite}
+.thumb::after{content:"";position:absolute;left:0;bottom:0;height:4px;background:var(--neon);box-shadow:var(--glow);animation:bar 5s linear infinite}
+.thumb.hasvid::before,.thumb.hasvid::after{display:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes bar{from{width:0}to{width:100%}}
+.play{position:absolute;inset:0;margin:auto;width:56px;height:56px;border-radius:50%;background:rgba(7,5,13,.6);border:1.5px solid var(--neon);display:grid;place-items:center;z-index:2;backdrop-filter:blur(4px)}
+.play::after{content:"";margin-left:4px;border:9px solid transparent;border-left:15px solid #fff;border-right:0}
+.meta{padding:14px 16px 16px}
+.meta h3{font-size:15px;font-family:var(--body);font-weight:700}
+.meta span{font-size:13px;color:var(--muted)}
+
+.shorts{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(190px,220px);gap:18px;overflow-x:auto;padding-bottom:14px;scroll-snap-type:x mandatory}
+.shorts .card{scroll-snap-align:start}
+.shorts .thumb{aspect-ratio:9/16}
+.longs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
+.longs .thumb{aspect-ratio:16/9}
+
+/* about */
+.about{display:grid;grid-template-columns:1.2fr 1fr;gap:40px}
+.about p{color:var(--muted);margin:0 0 16px;max-width:60ch}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
+.tools li{border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px;background:var(--surface)}
+.stats{display:grid;gap:14px}
+.stat{border-left:3px solid var(--neon);padding:4px 0 4px 16px}
+.stat b{font-family:var(--head);font-size:22px;display:block;text-shadow:var(--glow)}
+.stat span{color:var(--muted);font-size:14px}
+
+/* contact */
+.contact{text-align:center;border:1px solid var(--line);border-radius:22px;padding:56px 20px;background:radial-gradient(circle at 50% 0%,rgba(180,77,255,.22),transparent 65%),var(--surface)}
+.contact h2{font-size:clamp(26px,5vw,44px);margin-bottom:14px}
+.contact p{color:var(--muted);margin:0 auto 28px;max-width:44ch}
+footer{padding:30px 0 40px;text-align:center;color:var(--muted);font-size:13px}
+
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(4,2,9,.9);display:none;place-items:center;z-index:50;padding:20px}
+.modal.open{display:grid}
+.box{width:min(960px,100%);max-height:100%;position:relative}
+.box.v{width:min(380px,100%)}
+.frame{aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;border:1px solid var(--neon);box-shadow:var(--glow);display:grid;place-items:center}
+.box.v .frame{aspect-ratio:9/16;max-height:80vh}
+.frame iframe,.frame video{width:100%;height:100%;border:0}
+.frame p{color:var(--muted);padding:24px;text-align:center;font-size:14px}
+.close{position:absolute;top:-44px;right:0;background:none;border:1.5px solid var(--neon);color:var(--text);border-radius:999px;padding:6px 16px;font:inherit;cursor:pointer}
+@media (max-width:720px){.about{grid-template-columns:1fr}nav div{gap:14px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <b>ROJES SEPTIAND GIRSANG</b>
+    <div><a href="#shorts">Video short</a><a href="#long">Video panjang</a><a href="#tentang">Tentang</a><a href="#kontak">Kontak</a></div>
+  </nav>
+
+  <header class="hero">
+    <h1>Potongan yang bikin penonton bertahan sampai akhir.</h1>
+    <p>Saya video editor untuk konten short dan video panjang. Dari Reels, TikTok, dan Shorts sampai YouTube, vlog, dan company profile.</p>
+    <a class="btn fill" href="#shorts">Lihat karya</a><a class="btn" href="#kontak">Hubungi saya</a>
+    <div class="tl" aria-hidden="true">
+      <div class="track"><i class="clip" style="flex:3"></i><i class="clip a" style="flex:2"></i><i class="clip" style="flex:4"></i><i class="clip a" style="flex:1"></i><i class="clip" style="flex:3"></i></div>
+      <div class="track"><i class="clip a" style="flex:2"></i><i class="clip" style="flex:5"></i><i class="clip a" style="flex:3"></i><i class="clip" style="flex:2"></i></div>
+      <div class="track"><i class="clip g" style="flex:1"></i></div>
+      <div class="playhead"></div>
+    </div>
+  </header>
+
+  <section id="shorts">
+    <div class="sec-head"><h2>Video short</h2><p>Format vertikal 9:16. Arahkan kursor untuk pratinjau, klik untuk menonton.</p></div>
+    <div class="shorts" id="shortsList"></div>
+  </section>
+
+  <section id="long">
+    <div class="sec-head"><h2>Video panjang</h2><p>YouTube, vlog, tutorial, dan video profil perusahaan.</p></div>
+    <div class="longs" id="longList"></div>
+  </section>
+
+  <section id="tentang">
+    <div class="about">
+      <div>
+        <h2 style="margin-bottom:20px;font-size:clamp(24px,4vw,38px)">Tentang saya</h2>
+        <p>Halo, saya Rojes Septiand Girsang, lulusan D3 Teknik Informatika yang sedang mendalami video editing. Saya memperhatikan ritme, cerita, dan detail kecil seperti warna dan suara.</p>
+        <p>Saya masih baru dan terus belajar, jadi setiap proyek saya kerjakan dengan serius dan terbuka terhadap masukan. Latar belakang di bidang teknologi membantu saya cepat menguasai software editing baru.</p>
+        <ul class="tools"><li>CapCut</li><li>DaVinci Resolve</li><li>Color grading</li><li>Sound effect</li><li>Transisi dan efek visual</li><li>Subtitle dan teks animasi</li><li>Audio cleaning</li><li>Format vertikal dan horizontal</li></ul>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>D3</b><span>Teknik Informatika</span></div>
+        
+        <div class="stat"><b>24-48 jam</b><span>Estimasi pengerjaan video short</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="kontak">
+    <div class="contact">
+      <h2>Punya footage yang perlu dirapikan?</h2>
+      <p>Kirim brief singkat dan contoh referensi, saya balas secepatnya.</p>
+      <a class="btn fill" href="mailto:rojeseptiand@gmail.com">Kirim email</a>
+      <a class="btn" href="https://wa.me/6285157355325" target="_blank" rel="noopener">Chat WhatsApp</a>
+    </div>
+  </section>
+  <footer>© 2026 Rojes Septiand Girsang. Semua karya milik pembuatnya.</footer>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Pemutar video">
+  <div class="box" id="box"><button class="close" id="close">Tutup</button><div class="frame" id="frame"></div></div>
+</div>
+
+<script>
+/* ============ EDIT BAGIAN INI ============
+   yt  = tempel link YouTube lengkap (watch, youtu.be, atau shorts)
+   src = nama file video (mp4) jika ingin pratinjau bergerak saat hover.
+   Kosongkan keduanya untuk tampilan contoh. */
+var SHORTS=[
+ {title:"Reels gaya hidup",tag:"Instagram Reels",yt:"",src:"",h:275},
+ {title:"Highlight event",tag:"TikTok",yt:"",src:"",h:300},
+ {title:"Promo produk UMKM",tag:"YouTube Shorts",yt:"",src:"",h:255},
+ {title:"Cuplikan podcast",tag:"Reels",yt:"",src:"",h:285},
+ {title:"Before-after color grading",tag:"TikTok",yt:"",src:"",h:310}
+];
+var LONGS=[
+ {title:"Vlog perjalanan",tag:"YouTube, 12 menit",yt:"",src:"",h:270},
+ {title:"Company profile",tag:"Video korporat, 3 menit",yt:"",src:"",h:290},
+ {title:"Tutorial lengkap",tag:"YouTube, 18 menit",yt:"",src:"",h:260},
+ {title:"Wedding sinematik",tag:"Sinematik, 5 menit",yt:"",src:"",h:300}
+];
+/* ========================================= */
+
+function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML}
+function ytId(u){
+  u=String(u).trim();
+  var m=u.match(/(?:v=|youtu\.be\/|shorts\/|embed\/|live\/)([A-Za-z0-9_-]{11})/);
+  if(m)return m[1];
+  return /^[A-Za-z0-9_-]{11}$/.test(u)?u:'';
+}
+function build(list,target,vertical){
+  var el=document.getElementById(target);
+  list.forEach(function(v){
+    var b=document.createElement('button');b.className='card';b.type='button';
+    b.setAttribute('aria-label','Putar '+v.title);
+    b.innerHTML='<div class="thumb'+(v.src?' hasvid':'')+'" style="--h:'+v.h+'">'+
+      (v.src?'<video src="'+esc(v.src)+'" muted loop playsinline preload="metadata"></video>':'')+
+      '<span class="play"></span></div><div class="meta"><h3>'+esc(v.title)+'</h3><span>'+esc(v.tag)+'</span></div>';
+    var vid=b.querySelector('video');
+    if(vid){
+      b.addEventListener('mouseenter',function(){vid.play().catch(function(){})});
+      b.addEventListener('mouseleave',function(){vid.pause();vid.currentTime=0});
+    }
+    b.addEventListener('click',function(){openModal(v,vertical)});
+    el.appendChild(b);
+  });
+}
+var modal=document.getElementById('modal'),frame=document.getElementById('frame'),box=document.getElementById('box');
+function openModal(v,vertical){
+  box.className='box'+(vertical?' v':'');
+  if(v.yt){frame.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(ytId(v.yt))+'?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="'+esc(v.title)+'"></iframe>'}
+  else if(v.src){frame.innerHTML='<video src="'+esc(v.src)+'" controls autoplay playsinline></video>'}
+  else{frame.innerHTML='<p>Ini tampilan contoh. Tempel link YouTube pada <b>yt</b> (atau nama file mp4 pada <b>src</b>) di bagian SHORTS/LONGS di kode untuk memutar video asli.</p>'}
+  modal.classList.add('open');document.getElementById('close').focus();
+}
+function closeModal(){modal.classList.remove('open');frame.innerHTML=''}
+document.getElementById('close').addEventListener('click',closeModal);
+modal.addEventListener('click',function(e){if(e.target===modal)closeModal()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal()});
+build(SHORTS,'shortsList',true);
+build(LONGS,'longList',false);
+</script>
+</body>
+</html>
