@@ -3,58 +3,74 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Portofolio Python | Rojes Septiand Girsang</title>
+<title>Pemrograman Python | Rojes Septiand Girsang</title>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#07050d;--panel:#0d0917;--line:rgba(180,77,255,.3);--text:#efeaff;--muted:#9d94bb;--neon:#b44dff;
+:root{color-scheme:dark;--bg:#07050d;--panel:#0d0917;--line:rgba(180,77,255,.28);--text:#efeaff;--muted:#9d94bb;--neon:#b44dff;
   --display:'Bricolage Grotesque',sans-serif;--body:'Instrument Sans',sans-serif;--mono:'JetBrains Mono',monospace}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 var(--body)}
+body{margin:0;color:var(--text);font:17px/1.65 var(--body);overflow-x:hidden;
+  background:radial-gradient(circle at 85% 0,rgba(122,60,255,.28),transparent 45%),var(--bg)}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
 a{color:inherit}
 nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:18px 0;border-bottom:1px solid var(--line);font:13px var(--mono);text-transform:uppercase}
 nav a{text-decoration:none;margin-right:18px}
 nav a:hover{color:var(--neon)}
 h1,h2,h3{font-family:var(--display);line-height:1.05;margin:0}
-h1{font-size:clamp(52px,12vw,120px);text-transform:uppercase;color:var(--neon)}
-h2{font-size:clamp(32px,5vw,56px);text-transform:uppercase;margin-bottom:24px}
-header,section{padding:64px 0 8px}
+h1{font-size:clamp(42px,7vw,84px);text-transform:uppercase}
+h1 span{display:block;color:var(--neon);text-shadow:0 0 28px rgba(180,77,255,.6)}
+h2{font-size:clamp(30px,5vw,52px);text-transform:uppercase}
 p{color:var(--muted)}
-pre{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:20px;font:14px/1.7 var(--mono);overflow-x:auto;min-height:130px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:4px;overflow:hidden;transition:.25s}
-.card:hover{border-color:var(--neon);transform:translateY(-4px)}
+section{padding:72px 0 0}
+.sub{margin:10px 0 28px;max-width:52ch}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:36px;align-items:center;padding-top:64px}
+pre{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:22px;font:14px/1.8 var(--mono);white-space:pre-wrap;min-height:170px;box-shadow:0 0 44px rgba(180,77,255,.25)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden;transition:.25s}
+.card:hover{border-color:var(--neon);transform:translateY(-5px);box-shadow:0 10px 30px rgba(180,77,255,.2)}
+.body{padding:20px}
+.tag{font:12px var(--mono);color:var(--neon);text-transform:uppercase}
 .thumb{aspect-ratio:16/9;display:grid;place-items:center;border-bottom:1px dashed var(--line);color:var(--muted);font:12px var(--mono)}
 .thumb img{width:100%;height:100%;object-fit:cover}
-.body{padding:18px}
-.tag{font:12px var(--mono);color:var(--neon)}
-.btn{display:inline-block;padding:11px 18px;border:1px solid var(--neon);border-radius:3px;font:700 13px var(--mono);text-transform:uppercase;text-decoration:none;margin:0 8px 8px 0}
-.btn:hover{background:var(--neon);color:#10051c}
-footer{padding:48px 0 32px;font:12px var(--mono);color:var(--muted)}
+.btn{display:inline-block;padding:12px 20px;border:1px solid var(--neon);border-radius:3px;font:700 13px var(--mono);text-transform:uppercase;text-decoration:none;margin:0 8px 8px 0}
+.btn:hover,.btn.fill{background:var(--neon);color:#10051c}
+footer{padding:56px 0 32px;font:12px var(--mono);color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <nav>
     <a href="index.html">&larr; Beranda</a>
-    <div><a href="#proyek">Proyek</a><a href="#kontak">Kontak</a></div>
+    <div><a href="#skill">Skill</a><a href="#proyek">Proyek</a><a href="#kontak">Kontak</a></div>
   </nav>
 
-  <header>
-    <h1>Python</h1>
-    <p>Kumpulan proyek Python saya.</p>
+  <header class="hero">
+    <div>
+      <h1>Pemrograman <span>Python</span></h1>
+      <p>Dari ide sederhana menjadi program yang bekerja. Saya menikmati proses merangkai logika, mencari letak kesalahan, dan membuat pekerjaan berulang berjalan otomatis.</p>
+      <a class="btn fill" href="#proyek">Lihat proyek</a><a class="btn" href="#kontak">Ajak kerja sama</a>
+    </div>
     <pre><code id="kode"></code></pre>
   </header>
 
+  <section id="skill">
+    <h2>Skill</h2>
+    <p class="sub">Bekal saya untuk membangun solusi yang rapi dan berguna.</p>
+    <div class="grid" id="daftarSkill"></div>
+  </section>
+
   <section id="proyek">
     <h2>Proyek</h2>
-    <div class="grid" id="daftar"></div>
+    <p class="sub">Setiap proyek adalah satu langkah belajar. Karya saya akan hadir di sini.</p>
+    <div class="grid" id="daftarProyek"></div>
   </section>
 
   <section id="kontak">
-    <h2>Kontak</h2>
-    <a class="btn" href="mailto:rojeseptiand@gmail.com">Email</a>
+    <h2>Mari berkarya</h2>
+    <p class="sub">Punya tugas berulang yang menyita waktu? Ceritakan kepada saya.</p>
+    <a class="btn fill" href="mailto:rojeseptiand@gmail.com">Email</a>
     <a class="btn" href="https://wa.me/6285157355325" target="_blank" rel="noopener">WhatsApp</a>
   </section>
 
@@ -62,26 +78,41 @@ footer{padding:48px 0 32px;font:12px var(--mono);color:var(--muted)}
 </div>
 
 <script>
+var SKILL=[
+  ["Dasar","OOP","Menyusun program dengan class dan object."],
+  ["Dasar","Baca dan Tulis File","Mengolah data dari dan ke berkas."],
+  ["Dasar","Error dan Debugging","Menelusuri dan menangani kesalahan program."],
+  ["Aplikasi","Tkinter","Membuat aplikasi desktop dengan tampilan antarmuka."],
+  ["Web","Flask","Membangun aplikasi web yang ringan."],
+  ["Data","pandas","Merapikan dan menganalisis data."],
+  ["Data","NumPy","Melakukan perhitungan numerik."],
+  ["Otomatisasi","Tugas Harian","Mengotomatiskan file dan pekerjaan berulang."],
+  ["Otomatisasi","Web Scraping","Mengambil data web dengan requests dan BeautifulSoup."],
+  ["Otomatisasi","Bot","Membuat bot Telegram atau Discord."]
+];
+
 /* ===== EDIT PROYEK DI SINI =====
-   gambar: nama file gambar, contoh "img/proyek1.png" (boleh kosong)
-   tautan: link GitHub atau demo (boleh kosong) */
+   gambar: contoh "img/proyek1.png" | tautan: link GitHub atau demo */
 var PROYEK=[
   {nama:"Proyek Contoh 1",deskripsi:"Deskripsi singkat proyek.",teknologi:"Python",gambar:"",tautan:""},
   {nama:"Proyek Contoh 2",deskripsi:"Deskripsi singkat proyek.",teknologi:"Python",gambar:"",tautan:""},
   {nama:"Proyek Contoh 3",deskripsi:"Deskripsi singkat proyek.",teknologi:"Python",gambar:"",tautan:""}
 ];
 
-document.getElementById('daftar').innerHTML=PROYEK.map(function(p){
+document.getElementById('daftarSkill').innerHTML=SKILL.map(function(s){
+  return '<article class="card"><div class="body"><span class="tag">'+s[0]+'</span><h3>'+s[1]+'</h3><p>'+s[2]+'</p></div></article>';
+}).join('');
+
+document.getElementById('daftarProyek').innerHTML=PROYEK.map(function(p){
   return '<article class="card"><div class="thumb">'+
     (p.gambar?'<img src="'+p.gambar+'" alt="'+p.nama+'">':'Gambar menyusul')+
     '</div><div class="body"><span class="tag">'+p.teknologi+'</span><h3>'+p.nama+'</h3><p>'+p.deskripsi+'</p>'+
-    (p.tautan?'<a class="btn" href="'+p.tautan+'" target="_blank" rel="noopener">Lihat proyek</a>':'')+
+    (p.tautan?'<a class="btn" href="'+p.tautan+'" target="_blank" rel="noopener">Lihat</a>':'')+
     '</div></article>';
 }).join('');
 
-// efek mengetik
-var teks='nama = "Rojes"\nbidang = "Python"\nprint(f"Halo, saya {nama}")',i=0,el=document.getElementById('kode');
-(function ketik(){el.textContent=teks.slice(0,i++);if(i<=teks.length)setTimeout(ketik,45)})();
+var teks='class Rojes:\n    fokus = "Otomatisasi"\n\n    def sapa(self):\n        return "Mari berkarya!"\n\nprint(Rojes().sapa())',i=0,el=document.getElementById('kode');
+(function ketik(){el.textContent=teks.slice(0,i++);if(i<=teks.length)setTimeout(ketik,35)})();
 </script>
 </body>
 </html>
