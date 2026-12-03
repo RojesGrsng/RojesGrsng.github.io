@@ -205,6 +205,8 @@ footer a{text-decoration:none;color:var(--neon)}
 }
 @media (hover:none){.cursor-glow{display:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}.js .rv:not(.in){opacity:1;transform:none}}
+.trk.py{background:linear-gradient(90deg,rgba(122,60,255,.14),transparent 75%)}
+.trk.py::before{transform:scaleY(1)}
 </style>
 </head>
 <body>
@@ -292,12 +294,13 @@ footer a{text-decoration:none;color:var(--neon)}
         </div>
       </article>
 
-       <article class="trk rv">
+       <article class="trk py rv">
         <span class="n">02</span>
         <div class="main">
-          <h3>Python</h3>
+          <div><span class="k">Logika dan otomatisasi</span><h3>Pemrograman Python</h3></div>
           <div>
-            <p>Kumpulan proyek Python saya ada di halaman terpisah.</p>
+            <p>Merangkai logika menjadi solusi: dari aplikasi sederhana, pengolahan data, sampai otomatisasi yang menghemat waktu.</p>
+            <ul class="chips"><li>OOP</li><li>File I/O</li><li>Debugging</li><li>Tkinter</li><li>Flask</li><li>pandas</li><li>NumPy</li><li>Otomatisasi</li><li>Web scraping</li><li>Bot</li></ul>
             <a class="btn fill" href="portofolio-python.html">Lihat portofolio Python &rarr;</a>
           </div>
         </div>
