@@ -4,74 +4,116 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pemrograman Python | Rojes Septiand Girsang</title>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script>document.documentElement.className='js'</script>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#07050d;--panel:#0d0917;--line:rgba(180,77,255,.28);--text:#efeaff;--muted:#9d94bb;--neon:#b44dff;
+:root{color-scheme:dark;--bg:#07050d;--panel:#0d0917;--line:rgba(180,77,255,.2);--text:#efeaff;--muted:#9d94bb;--neon:#b44dff;--glow:0 0 18px rgba(180,77,255,.55);
   --display:'Bricolage Grotesque',sans-serif;--body:'Instrument Sans',sans-serif;--mono:'JetBrains Mono',monospace}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;color:var(--text);font:17px/1.65 var(--body);overflow-x:hidden;
-  background:radial-gradient(circle at 85% 0,rgba(122,60,255,.28),transparent 45%),var(--bg)}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 var(--body);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-a{color:inherit}
-nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:18px 0;border-bottom:1px solid var(--line);font:13px var(--mono);text-transform:uppercase}
-nav a{text-decoration:none;margin-right:18px}
-nav a:hover{color:var(--neon)}
-h1,h2,h3{font-family:var(--display);line-height:1.05;margin:0}
-h1{font-size:clamp(42px,7vw,84px);text-transform:uppercase}
-h1 span{display:block;color:var(--neon);text-shadow:0 0 28px rgba(180,77,255,.6)}
-h2{font-size:clamp(30px,5vw,52px);text-transform:uppercase}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1;text-transform:uppercase}
 p{color:var(--muted)}
-section{padding:72px 0 0}
-.sub{margin:10px 0 28px;max-width:52ch}
-.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:36px;align-items:center;padding-top:64px}
-pre{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:22px;font:14px/1.8 var(--mono);white-space:pre-wrap;min-height:170px;box-shadow:0 0 44px rgba(180,77,255,.25)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden;transition:.25s}
-.card:hover{border-color:var(--neon);transform:translateY(-5px);box-shadow:0 10px 30px rgba(180,77,255,.2)}
-.body{padding:20px}
-.tag{font:12px var(--mono);color:var(--neon);text-transform:uppercase}
-.thumb{aspect-ratio:16/9;display:grid;place-items:center;border-bottom:1px dashed var(--line);color:var(--muted);font:12px var(--mono)}
+
+/* latar dan cahaya */
+body::before{content:"";position:fixed;inset:0;z-index:-3;background-image:linear-gradient(rgba(180,77,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(180,77,255,.07) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(ellipse at 50% 15%,#000 15%,transparent 72%);mask-image:radial-gradient(ellipse at 50% 15%,#000 15%,transparent 72%)}
+.orbs{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
+.orbs i{position:absolute;width:400px;height:400px;border-radius:50%;background:#7a3cff;filter:blur(110px);opacity:.2;animation:drift 18s ease-in-out infinite alternate}
+.orbs i:first-child{top:5%;left:-8%}
+.orbs i:last-child{top:50%;right:-10%;background:#b44dff;animation-delay:-8s}
+@keyframes drift{to{transform:translate(60px,-80px) scale(1.15)}}
+#glow{position:fixed;left:0;top:0;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;background:radial-gradient(circle,rgba(180,77,255,.16),transparent 65%);pointer-events:none;z-index:-1;opacity:0;transition:opacity .4s}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--neon);box-shadow:var(--glow);z-index:9}
+
+nav{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:16px 0;background:rgba(7,5,13,.85);backdrop-filter:blur(12px);font:12.5px var(--mono);text-transform:uppercase}
+nav a{margin-right:20px;color:var(--muted)}
+nav a:hover{color:var(--text);border-bottom:2px solid var(--neon)}
+
+header{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:40px;align-items:center;padding:60px 0}
+h1{font-size:clamp(40px,6.5vw,80px);letter-spacing:-.03em}
+h1 span{display:block;color:var(--neon);text-shadow:var(--glow)}
+.btn{display:inline-block;padding:12px 20px;border:1px solid var(--neon);border-radius:3px;font:700 13px var(--mono);text-transform:uppercase;margin:0 8px 8px 0;transition:.2s}
+.btn:hover{box-shadow:var(--glow)}
+.btn.fill{background:var(--neon);color:#10051c}
+
+/* kode dengan animasi ketik */
+.kode{background:#0a0613;border:1px solid var(--line);border-radius:6px;box-shadow:0 0 44px rgba(180,77,255,.3);transition:transform .15s}
+.bar{padding:10px 16px;border-bottom:1px solid var(--line);font:11.5px var(--mono);color:var(--muted)}
+pre{margin:0;padding:20px;min-height:230px;font:14px/1.8 var(--mono);white-space:pre-wrap}
+#kode::after{content:"▌";color:var(--neon);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* teks berjalan */
+.marquee{overflow:hidden;border-block:1px solid var(--line);padding:18px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.marquee div{display:flex;width:max-content;animation:slide 30s linear infinite;font:700 30px var(--display);text-transform:uppercase;white-space:nowrap}
+.marquee span{margin-right:40px}
+.marquee span:nth-child(even){color:var(--bg);-webkit-text-stroke:2px var(--muted);paint-order:stroke fill}
+.marquee span::after{content:"/";margin-left:40px;color:var(--neon);-webkit-text-stroke:0;font-family:var(--mono)}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+section{padding-top:80px}
+h2{font-size:clamp(32px,6vw,60px);padding-bottom:18px;border-bottom:1px solid var(--neon)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:8px 24px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line);transition:.25s}
+.row:hover{padding-left:14px;background:linear-gradient(90deg,rgba(180,77,255,.12),transparent 80%)}
+.row h3{font-size:clamp(20px,3vw,28px);text-transform:none}
+.row p{margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px;margin-top:28px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.card:hover{border-color:var(--neon);box-shadow:var(--glow)}
+.thumb{aspect-ratio:16/9;display:grid;place-items:center;font:12px var(--mono);color:var(--muted);border-bottom:1px dashed var(--line)}
 .thumb img{width:100%;height:100%;object-fit:cover}
-.btn{display:inline-block;padding:12px 20px;border:1px solid var(--neon);border-radius:3px;font:700 13px var(--mono);text-transform:uppercase;text-decoration:none;margin:0 8px 8px 0}
-.btn:hover,.btn.fill{background:var(--neon);color:#10051c}
+.body{padding:18px}
 footer{padding:56px 0 32px;font:12px var(--mono);color:var(--muted)}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+.rv{transition:opacity .7s,transform .7s}
+.js .rv:not(.in){opacity:0;transform:translateY(28px)}
+@media (max-width:640px){.row{grid-template-columns:1fr}.marquee div{font-size:24px}}
+@media (hover:none){#glow{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv:not(.in){opacity:1;transform:none}}
 </style>
 </head>
 <body>
+<div id="progress"></div>
+<div class="orbs"><i></i><i></i></div>
+<div id="glow"></div>
+
 <div class="wrap">
   <nav>
     <a href="index.html">&larr; Beranda</a>
     <div><a href="#skill">Skill</a><a href="#proyek">Proyek</a><a href="#kontak">Kontak</a></div>
   </nav>
 
-  <header class="hero">
+  <header>
     <div>
       <h1>Pemrograman <span>Python</span></h1>
-      <p>Dari ide sederhana menjadi program yang bekerja. Saya menikmati proses merangkai logika, mencari letak kesalahan, dan membuat pekerjaan berulang berjalan otomatis.</p>
-      <a class="btn fill" href="#proyek">Lihat proyek</a><a class="btn" href="#kontak">Ajak kerja sama</a>
+      <p>Merangkai logika menjadi solusi yang sederhana dan berguna.</p>
+      <a class="btn fill" href="#proyek">Lihat proyek</a><a class="btn" href="#kontak">Hubungi saya</a>
     </div>
-    <pre><code id="kode"></code></pre>
+    <div class="kode tilt">
+      <div class="bar">rojes.py</div>
+      <pre><code id="kode"></code></pre>
+    </div>
   </header>
 
+  <div class="marquee" aria-hidden="true"><div id="jalan"></div></div>
+
   <section id="skill">
-    <h2>Skill</h2>
-    <p class="sub">Bekal saya untuk membangun solusi yang rapi dan berguna.</p>
-    <div class="grid" id="daftarSkill"></div>
+    <h2 class="rv">Skill</h2>
+    <div id="daftarSkill"></div>
   </section>
 
   <section id="proyek">
-    <h2>Proyek</h2>
-    <p class="sub">Setiap proyek adalah satu langkah belajar. Karya saya akan hadir di sini.</p>
+    <h2 class="rv">Proyek</h2>
     <div class="grid" id="daftarProyek"></div>
   </section>
 
   <section id="kontak">
-    <h2>Mari berkarya</h2>
-    <p class="sub">Punya tugas berulang yang menyita waktu? Ceritakan kepada saya.</p>
-    <a class="btn fill" href="mailto:rojeseptiand@gmail.com">Email</a>
-    <a class="btn" href="https://wa.me/6285157355325" target="_blank" rel="noopener">WhatsApp</a>
+    <h2 class="rv">Ayo bicara</h2>
+    <p class="rv">Punya tugas berulang yang menyita waktu? Ceritakan kepada saya.</p>
+    <a class="btn fill rv" href="mailto:rojeseptiand@gmail.com">Email</a>
+    <a class="btn rv" href="https://wa.me/6285157355325" target="_blank" rel="noopener">WhatsApp</a>
   </section>
 
   <footer>© 2026 Rojes Septiand Girsang</footer>
@@ -79,40 +121,74 @@ footer{padding:56px 0 32px;font:12px var(--mono);color:var(--muted)}
 
 <script>
 var SKILL=[
-  ["Dasar","OOP","Menyusun program dengan class dan object."],
-  ["Dasar","Baca dan Tulis File","Mengolah data dari dan ke berkas."],
-  ["Dasar","Error dan Debugging","Menelusuri dan menangani kesalahan program."],
-  ["Aplikasi","Tkinter","Membuat aplikasi desktop dengan tampilan antarmuka."],
-  ["Web","Flask","Membangun aplikasi web yang ringan."],
-  ["Data","pandas","Merapikan dan menganalisis data."],
-  ["Data","NumPy","Melakukan perhitungan numerik."],
-  ["Otomatisasi","Tugas Harian","Mengotomatiskan file dan pekerjaan berulang."],
-  ["Otomatisasi","Web Scraping","Mengambil data web dengan requests dan BeautifulSoup."],
-  ["Otomatisasi","Bot","Membuat bot Telegram atau Discord."]
+  ["OOP","Menyusun program dengan class dan object."],
+  ["Baca dan Tulis File","Mengolah data dari dan ke berkas."],
+  ["Error dan Debugging","Menelusuri dan menangani kesalahan program."],
+  ["Tkinter","Membuat aplikasi desktop."],
+  ["Flask","Membangun aplikasi web ringan."],
+  ["pandas dan NumPy","Mengolah data dan perhitungan numerik."],
+  ["Otomatisasi","Menyederhanakan file dan tugas berulang."],
+  ["Web Scraping","Mengambil data web dengan requests dan BeautifulSoup."],
+  ["Bot","Membuat bot Telegram atau Discord."]
 ];
 
-/* ===== EDIT PROYEK DI SINI =====
-   gambar: contoh "img/proyek1.png" | tautan: link GitHub atau demo */
+/* ===== EDIT PROYEK DI SINI ===== */
 var PROYEK=[
-  {nama:"Proyek Contoh 1",deskripsi:"Deskripsi singkat proyek.",teknologi:"Python",gambar:"",tautan:""},
-  {nama:"Proyek Contoh 2",deskripsi:"Deskripsi singkat proyek.",teknologi:"Python",gambar:"",tautan:""},
-  {nama:"Proyek Contoh 3",deskripsi:"Deskripsi singkat proyek.",teknologi:"Python",gambar:"",tautan:""}
+  {nama:"Proyek Contoh 1",deskripsi:"Deskripsi singkat proyek.",gambar:"",tautan:""},
+  {nama:"Proyek Contoh 2",deskripsi:"Deskripsi singkat proyek.",gambar:"",tautan:""},
+  {nama:"Proyek Contoh 3",deskripsi:"Deskripsi singkat proyek.",gambar:"",tautan:""}
 ];
 
-document.getElementById('daftarSkill').innerHTML=SKILL.map(function(s){
-  return '<article class="card"><div class="body"><span class="tag">'+s[0]+'</span><h3>'+s[1]+'</h3><p>'+s[2]+'</p></div></article>';
+var $=function(id){return document.getElementById(id)};
+
+$('daftarSkill').innerHTML=SKILL.map(function(s){
+  return '<div class="row rv"><h3>'+s[0]+'</h3><p>'+s[1]+'</p></div>';
 }).join('');
 
-document.getElementById('daftarProyek').innerHTML=PROYEK.map(function(p){
-  return '<article class="card"><div class="thumb">'+
-    (p.gambar?'<img src="'+p.gambar+'" alt="'+p.nama+'">':'Gambar menyusul')+
-    '</div><div class="body"><span class="tag">'+p.teknologi+'</span><h3>'+p.nama+'</h3><p>'+p.deskripsi+'</p>'+
-    (p.tautan?'<a class="btn" href="'+p.tautan+'" target="_blank" rel="noopener">Lihat</a>':'')+
-    '</div></article>';
+$('daftarProyek').innerHTML=PROYEK.map(function(p){
+  return '<article class="card rv"><div class="thumb">'+(p.gambar?'<img src="'+p.gambar+'" alt="'+p.nama+'">':'Gambar menyusul')+
+    '</div><div class="body"><h3>'+p.nama+'</h3><p>'+p.deskripsi+'</p>'+
+    (p.tautan?'<a class="btn" href="'+p.tautan+'" target="_blank" rel="noopener">Lihat</a>':'')+'</div></article>';
 }).join('');
 
-var teks='class Rojes:\n    fokus = "Otomatisasi"\n\n    def sapa(self):\n        return "Mari berkarya!"\n\nprint(Rojes().sapa())',i=0,el=document.getElementById('kode');
-(function ketik(){el.textContent=teks.slice(0,i++);if(i<=teks.length)setTimeout(ketik,35)})();
+var kata=['Python','OOP','Tkinter','Flask','pandas','NumPy','Otomatisasi','Web scraping','Bot'];
+var deret=kata.map(function(k){return '<span>'+k+'</span>'}).join('');
+$('jalan').innerHTML=deret+deret;
+
+// animasi ketik, berulang
+var teks='class Rojes:\n    fokus = "Otomatisasi"\n\n    def sapa(self):\n        return "Mari berkarya!"\n\nprint(Rojes().sapa())';
+var i=0;
+(function ketik(){
+  $('kode').textContent=teks.slice(0,i);
+  if(i<teks.length){i++;setTimeout(ketik,45)}
+  else{setTimeout(function(){i=0;ketik()},3000)}
+})();
+
+// muncul saat scroll
+var io=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}
+})},{threshold:.12});
+document.querySelectorAll('.rv').forEach(function(e){io.observe(e)});
+
+// garis progres
+addEventListener('scroll',function(){
+  var h=document.documentElement,max=h.scrollHeight-h.clientHeight;
+  $('progress').style.width=(max>0?scrollY/max*100:0)+'%';
+},{passive:true});
+
+// cahaya kursor dan panel miring
+if(matchMedia('(hover:hover)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  addEventListener('mousemove',function(e){
+    $('glow').style.opacity=1;
+    $('glow').style.transform='translate('+e.clientX+'px,'+e.clientY+'px)';
+  });
+  var t=document.querySelector('.tilt');
+  t.addEventListener('mousemove',function(e){
+    var r=t.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    t.style.transform='perspective(800px) rotateY('+x*8+'deg) rotateX('+(-y*8)+'deg)';
+  });
+  t.addEventListener('mouseleave',function(){t.style.transform=''});
+}
 </script>
 </body>
 </html>
