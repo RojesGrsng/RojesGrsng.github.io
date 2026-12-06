@@ -60,11 +60,13 @@ h2{font-size:clamp(32px,6vw,60px);padding-bottom:18px;border-bottom:1px solid va
 .row h3{font-size:clamp(20px,3vw,28px);text-transform:none}
 .row p{margin:0}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px;margin-top:28px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
 .card:hover{border-color:var(--neon);box-shadow:var(--glow)}
-.thumb{aspect-ratio:16/9;display:grid;place-items:center;font:12px var(--mono);color:var(--muted);border-bottom:1px dashed var(--line)}
-.thumb img{width:100%;height:100%;object-fit:cover}
-.body{padding:18px}
+.thumb{position:relative;overflow:hidden;aspect-ratio:16/9;display:grid;place-items:center;font:12px var(--mono);color:var(--muted);border-bottom:1px dashed var(--line)}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.body{padding:18px;flex:1;display:flex;flex-direction:column}
+.body p{margin:12px 0 20px}
+.body .btn{margin-top:auto;align-self:flex-start}
 footer{padding:56px 0 32px;font:12px var(--mono);color:var(--muted)}
 
 .rv{transition:opacity .7s,transform .7s}
@@ -144,7 +146,12 @@ var PROYEK=[
   gambar:"images/tampilan.png",
   tautan:"proyek-perapi.html"},
 
+  {nama:"Penyaring Berita",
+   deskripsi:"Aplikasi web untuk mengunduh berita dari RSS, menyaringnya berdasarkan topik, dan menyimpannya ke CSV.",
+   gambar:"images/penyaring-tampilan.png",
+   tautan:"proyek-penyaring.html"},
 ];
+
 var $=function(id){return document.getElementById(id)};
 
 $('daftarSkill').innerHTML=SKILL.map(function(s){
